@@ -738,7 +738,7 @@ function card(c){var cs=c.ty=='Case studies',col=cs?'#b0102f':'#4c1d95',
  return c.f?'<div class="cd fc" style="--c:'+col+'" role="button" tabindex="0" aria-label="Play Silence Can Speak">'+inner+'</div>':'<a class="cd" style="--c:'+col+'"'+(c.pdf?' data-pdf="'+c.pdf+'"':'')+' href="'+c.href+'">'+inner+'</a>'}
 function rt(it){var w=String(it.L||'').replace(/\b[a-z]\|/g,' ').split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(w/200))+' min'}
 function allCards(){var c=SPK.map(function(k,x){var p=SP[k],cs=x<4;return {href:cs?'#cp-'+x:'#o-'+(x-4),pdf:x==4?'airbnb-experiences-teardown.pdf':x==5?'zomato-qualitative-research.pdf':'',img:p.ci||p.img,t:p.t,sk:p.sk,tm:x==4||x==5?'… min':rt(cs?D.cp[x]:D.o[x-4]),m:ML[p.m],w:p.mf=='own'?'Own':'Spec',ty:['claude','chatgpt','hindu','hinge'].indexOf(k)>=0?'Case studies':'Ideas'}});
- c.push({f:1,img:'silence-can-speak-poster.jpg',t:'Silence Can Speak',sk:['Film'],tm:'4:47',m:'Global',w:'Own',ty:'Ideas'});
+ c.unshift({f:1,img:'silence-can-speak-poster.jpg',t:'Silence Can Speak',sk:['Film'],tm:'4:47',m:'Global',w:'Own',ty:'Ideas'});
  CMP.forEach(function(m,i){c.push({href:'#out-motion-'+i,img:m[2],t:'“'+m[1]+'”',by:m[0]+' campaign by Motion Sickness',sk:['Copywriting'],tm:'10 secs',m:'Global',w:'Spec',ty:'Ideas'})});
  return c}
 function cardsHTML(){var o=allCards().filter(function(c){return !FIL.length||FIL.indexOf(c.ty)>=0});
